@@ -18,6 +18,7 @@ export default function Navbar({ user, setUser }) {
         <div className="flex gap-4 items-center">
           {user ? (
             <>
+              <Link to="/bookings" className="hover:text-rose-600">My Bookings</Link>
               <span className="text-gray-500">{user.name}</span>
               <button className="btn" onClick={logout}>Logout</button>
             </>

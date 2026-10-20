@@ -5,6 +5,7 @@ import Auth from "./pages/Auth.jsx";
 import Home from "./pages/Home.jsx";
 import Movie from "./pages/Movie.jsx";
 import Seats from "./pages/Seats.jsx";
+import MyBookings from "./pages/MyBookings.jsx";
 
 // user state
 export default function App() {
@@ -18,8 +19,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/movies/:id" element={<Movie />} />
           <Route path="/shows/:id" element={user ? <Seats /> : <Navigate to="/login" />} />
-          <Route path="/login" element={<Auth mode="login" user={user} setUser={setUser} />} />
-          <Route path="/register" element={<Auth mode="register" user={user} setUser={setUser} />} />
+          <Route path="/login" element={<Auth mode="login" setUser={setUser} />} />
+          <Route path="/register" element={<Auth mode="register" setUser={setUser} />} />
+          <Route path="/bookings" element={user ? <MyBookings /> : <Navigate to="/login" />} />
         </Routes>
       </div>
     </>

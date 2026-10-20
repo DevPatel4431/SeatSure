@@ -28,5 +28,13 @@ router.post(["/", "/bookings"], auth, async (req, res) => {
   res.status(201).json(booking);
 });
 
+// get my bookings
+router.get("/mine", auth, async (req, res) => {
+  const bookings = await Booking.find({ user: req.userId })
+    .populate({ path: "show", populate: { path: "movie" } })
+    .sort({ _id: -1 });
+  res.json(bookings);
+});
+
 export default router;
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import api from "../api.js";
 
 const ROWS = ["A", "B", "C", "D", "E"];
@@ -8,21 +8,19 @@ const COLS = [1, 2, 3, 4, 5, 6, 7, 8];
 // seat selection
 export default function Seats() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [show, setShow] = useState(null);
   const [selected, setSelected] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
 
   // fetch show
-  const fetchShow = () => {
+  useEffect(() => {
     api.get(`/shows/${id}`)
       .then((res) => setShow(res.data))
       .catch(() => setError("Failed to load show"))
       .finally(() => setLoading(false));
-  };
-
-  useEffect(() => { fetchShow(); }, [id]);
+  }, [id]);
 
   // toggle seat
   const toggle = (seat) => setSelected((prev) =>
@@ -32,12 +30,9 @@ export default function Seats() {
   // confirm booking
   const confirm = async () => {
     setError("");
-    setMessage("");
     try {
       await api.post("/bookings", { showId: id, seats: selected });
-      setMessage("Booking confirmed");
-      setSelected([]);
-      fetchShow();
+      navigate("/bookings");
     } catch (err) {
       setError(err.response?.data?.message || "Booking failed");
     }
@@ -82,7 +77,6 @@ export default function Seats() {
         </div>
         <button className="btn" disabled={!selected.length} onClick={confirm}>Confirm</button>
       </div>
-      {message && <p className="font-bold mt-4">{message}</p>}
       {error && <p className="text-rose-600 mt-4">{error}</p>}
     </>
   );
